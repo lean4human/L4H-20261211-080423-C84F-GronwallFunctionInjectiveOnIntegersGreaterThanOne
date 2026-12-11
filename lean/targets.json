@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080423-C84F-GronwallFunctionInjectiveOnIntegersGreaterThanOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma(n)=\\sum_{\\substack{d\\mid n\\\\d>0}} d$ be the sum of the positive integer divisors of $n$. For each integer $n>1$, define Gronwall’s function by\n$$\nG(n)=\\frac{\\sigma(n)}{n\\log\\log n}.\n$$\nHere $\\log$ is the natural logarithm. Is $G$ injective on its entire domain? That is, does\n$$\n\\forall m,n\\in\\mathbb{Z}_{>1},\\quad G(m)=G(n)\\Longrightarrow m=n\n$$\nhold?",
+          "title": "Is Gronwall’s function injective on the integers greater than one?",
+          "value": "Injectivity would rule out equal values at distinct inputs throughout the domain. In particular, it would ensure that the maximum discussed in the same footnote, whenever attained, is attained at only one integer."
+        },
+        "zh": {
+          "statement": "设 $\\sigma(n)=\\sum_{\\substack{d\\mid n\\\\d>0}} d$ 为 $n$ 的所有正因数之和。对每个整数 $n>1$，定义 Gronwall 函数\n$$\nG(n)=\\frac{\\sigma(n)}{n\\log\\log n}.\n$$\n这里 $\\log$ 是自然对数。问 $G$ 在其整个定义域上是否为单射，即下式是否成立？\n$$\n\\forall m,n\\in\\mathbb{Z}_{>1},\\quad G(m)=G(n)\\Longrightarrow m=n.\n$$",
+          "title": "Gronwall 函数在大于一的整数上的单射性",
+          "value": "单射性将排除定义域内不同整数取相同函数值的情形。特别地，同一脚注讨论的最大值一旦取得，取得点就只能有一个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Caveney",
+          "Jean-Louis Nicolas",
+          "Jonathan Sondow"
+        ],
+        "locator": "Printed page sixteen, footnote two in the proof of part three of Theorem Five. The definition is on printed page two in Theorem One.",
+        "path": "README.md",
+        "prior_credit": "Caveney, Nicolas and Sondow pose the injectivity question in footnote two. Gronwall’s function is defined in their statement of Gronwall’s theorem.",
+        "revision": "f1d3b8ebd8c9a6bbfad2d87dca54fc520769bd68",
+        "sha256": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4"
+      },
+      "state": "preparing",
+      "target_digest": "f94ad116ce74c3ed2d283e942b9175cefe624f05d38e0ad68bc7aa2a092080e6"
+    }
+  }
 }
