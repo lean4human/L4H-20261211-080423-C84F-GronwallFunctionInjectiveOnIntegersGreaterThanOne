@@ -24,6 +24,30 @@
           "value": "单射性将排除定义域内不同整数取相同函数值的情形。特别地，同一脚注讨论的最大值一旦取得，取得点就只能有一个。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain starts at two, where the iterated logarithm is negative and nonzero. At integers three and above it is positive. The guards exclude zero and one, and the universal implication includes pairs of equal inputs.",
+        "correspondence": {
+          "conclusion": "Equal values of the Gronwall function imply equal inputs for every pair in the stated domain. This is the affirmative proposition in the original yes-or-no question.",
+          "correspondence": "Restricting each natural input to be strictly greater than one represents exactly the source domain. The divisors, real arithmetic and two natural logarithms preserve the source definition.",
+          "definitions": "For each allowed input the numerator is the sum of the positive divisors, viewed in the reals. The denominator multiplies the real input by the natural logarithm of its natural logarithm.",
+          "hypotheses": "Each input is an integer strictly greater than one. Equality of their function values is the premise of the implication. The question is unconditional with respect to the Riemann Hypothesis.",
+          "reviewer": "site-review-H7AzpQI1LV1N0z9yDKEUsBY8j2fcMFKIDQS_f5zmRwA",
+          "scope": "This request covers the independent question in the second footnote sentence. The first sentence concerns only points attaining a particular maximum under failure of the Riemann Hypothesis.",
+          "source_statement": "The second sentence of footnote two on printed page sixteen asks whether Gronwall’s function is injective. The paper defines the function in the introduction and Gronwall’s theorem on printed page two."
+        },
+        "dependencies": "The target imports Mathlib for natural divisors, finite sums and real logarithms. Its definition and implication use only these ordinary objects and impose no number-theoretic conjecture.",
+        "domains": "Both inputs range over the natural numbers subject to the two strict lower bounds. This is equivalent to using all integers strictly greater than one, with function values in the reals.",
+        "evidence": {
+          "audit_sha256": "3e4772dc8b576bd6d454788ba894b33d1d891e65c64df29a89385427e7ff8fab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0d405022bfa57fef9438385cd196bd08f4cd9fa2e076befaa7ce19cd54c66e0"
+        },
+        "nonvacuity": "The domain contains at least two and three. In particular, an input paired with itself satisfies the equality premise, while the claim rules out any collision between different allowed inputs.",
+        "preparer": "site-publication-f1d3b8ebd8c9a6bbfad2d87dca54fc520769bd68",
+        "reviewer": "site-review-H7AzpQI1LV1N0z9yDKEUsBY8j2fcMFKIDQS_f5zmRwA",
+        "source_sha256": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4",
+        "target_digest": "f94ad116ce74c3ed2d283e942b9175cefe624f05d38e0ad68bc7aa2a092080e6"
+      },
       "source": {
         "authors": [
           "Geoffrey Caveney",
@@ -36,7 +60,7 @@
         "revision": "f1d3b8ebd8c9a6bbfad2d87dca54fc520769bd68",
         "sha256": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f94ad116ce74c3ed2d283e942b9175cefe624f05d38e0ad68bc7aa2a092080e6"
     }
   }

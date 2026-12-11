@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\sigma(n)=\\sum_{\\substack{d\\mid n\\\\d>0}} d$ be the sum of the positive integer divisors of $n$.",
+      "id": "positive-divisor-sum",
+      "lean_fragment": "Finset.sum (Nat.divisors n) (fun d : ℕ => (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n>1$, define Gronwall’s function by\n$$\nG(n)=\\frac{\\sigma(n)}{n\\log\\log n}.\n$$\nHere $\\log$ is the natural logarithm.",
+      "id": "gronwall-function",
+      "lean_fragment": "let gronwall : ℕ → ℝ := fun n =>\n    Finset.sum (Nat.divisors n) (fun d : ℕ => (d : ℝ)) /\n      ((n : ℝ) * Real.log (Real.log (n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both inputs range over the integers strictly greater than one. The question is unconditional.",
+      "id": "input-domain",
+      "lean_fragment": "∀ m n : ℕ, 1 < m → 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $G$ injective on its entire domain? That is, does\n$$\n\\forall m,n\\in\\mathbb{Z}_{>1},\\quad G(m)=G(n)\\Longrightarrow m=n\n$$\nhold?",
+      "id": "injectivity-implication",
+      "lean_fragment": "∀ m n : ℕ, 1 < m → 1 < n → gronwall m = gronwall n → m = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f1d3b8ebd8c9a6bbfad2d87dca54fc520769bd68",
+  "reading": {
+    "en": {
+      "contribution": "The formalization expresses the full question as a universal implication for two integers greater than one. It defines the function by summing positive divisors and dividing by the input times its iterated natural logarithm.",
+      "credit": "Geoffrey Caveney, Jean-Louis Nicolas and Jonathan Sondow ask the injectivity question in the second sentence of footnote two on page sixteen. They define the function in their statement of Gronwall’s theorem on page two.",
+      "motivation": "Injectivity asks whether the value of the Gronwall function determines the integer that produced it. In particular, it would give a unique point attaining the maximum over integers greater than five thousand forty whenever that maximum exists.",
+      "statement": "Let $\\sigma(n)=\\sum_{\\substack{d\\mid n\\\\d>0}} d$ be the sum of the positive integer divisors of $n$. For each integer $n>1$, define Gronwall’s function by\n$$\nG(n)=\\frac{\\sigma(n)}{n\\log\\log n}.\n$$\nHere $\\log$ is the natural logarithm. Is $G$ injective on its entire domain? That is, does\n$$\n\\forall m,n\\in\\mathbb{Z}_{>1},\\quad G(m)=G(n)\\Longrightarrow m=n\n$$\nhold?",
+      "title": "Is Gronwall’s function injective on the integers greater than one?"
+    },
+    "zh": {
+      "contribution": "形式化将原问写成关于两个严格大于一的整数的全称蕴含。函数以正因数之和为分子，以输入乘以其两次自然对数为分母。",
+      "credit": "Geoffrey Caveney、Jean-Louis Nicolas 和 Jonathan Sondow 在正文第十六页脚注二的第二句提出单射性问题。函数定义见三位作者在第二页陈述的 Gronwall 定理。",
+      "motivation": "单射性问的是 Gronwall 函数的值能否唯一确定输入的整数。特别地，在大于五千零四十的整数中，如果最大值能够取得，单射性就意味着只有一个整数取得这个最大值。",
+      "statement": "设 $\\sigma(n)=\\sum_{\\substack{d\\mid n\\\\d>0}} d$ 为 $n$ 的所有正因数之和。对每个整数 $n>1$，定义 Gronwall 函数\n$$\nG(n)=\\frac{\\sigma(n)}{n\\log\\log n}.\n$$\n这里 $\\log$ 是自然对数。问 $G$ 在其整个定义域上是否为单射，即下式是否成立？\n$$\n\\forall m,n\\in\\mathbb{Z}_{>1},\\quad G(m)=G(n)\\Longrightarrow m=n.\n$$",
+      "title": "Gronwall 函数在大于一的整数上的单射性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080423-C84F-GronwallFunctionInjectiveOnIntegersGreaterThanOne",
+  "review_scope": {
+    "boundary_cases": "The domain starts at two, where the iterated logarithm is negative and nonzero. At integers three and above it is positive. The guards exclude zero and one, and the universal implication includes pairs of equal inputs.",
+    "correspondence": {
+      "conclusion": "Equal values of the Gronwall function imply equal inputs for every pair in the stated domain. This is the affirmative proposition in the original yes-or-no question.",
+      "correspondence": "Restricting each natural input to be strictly greater than one represents exactly the source domain. The divisors, real arithmetic and two natural logarithms preserve the source definition.",
+      "definitions": "For each allowed input the numerator is the sum of the positive divisors, viewed in the reals. The denominator multiplies the real input by the natural logarithm of its natural logarithm.",
+      "hypotheses": "Each input is an integer strictly greater than one. Equality of their function values is the premise of the implication. The question is unconditional with respect to the Riemann Hypothesis.",
+      "reviewer": "site-review-H7AzpQI1LV1N0z9yDKEUsBY8j2fcMFKIDQS_f5zmRwA",
+      "scope": "This request covers the independent question in the second footnote sentence. The first sentence concerns only points attaining a particular maximum under failure of the Riemann Hypothesis.",
+      "source_statement": "The second sentence of footnote two on printed page sixteen asks whether Gronwall’s function is injective. The paper defines the function in the introduction and Gronwall’s theorem on printed page two."
+    },
+    "dependencies": "The target imports Mathlib for natural divisors, finite sums and real logarithms. Its definition and implication use only these ordinary objects and impose no number-theoretic conjecture.",
+    "domains": "Both inputs range over the natural numbers subject to the two strict lower bounds. This is equivalent to using all integers strictly greater than one, with function values in the reals.",
+    "nonvacuity": "The domain contains at least two and three. In particular, an input paired with itself satisfies the equality premise, while the claim rules out any collision between different allowed inputs.",
+    "preparer": "site-publication-f1d3b8ebd8c9a6bbfad2d87dca54fc520769bd68",
+    "reviewer": "site-review-H7AzpQI1LV1N0z9yDKEUsBY8j2fcMFKIDQS_f5zmRwA",
+    "source_sha256": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4",
+    "target_digest": "f94ad116ce74c3ed2d283e942b9175cefe624f05d38e0ad68bc7aa2a092080e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Caveney",
+      "Jean-Louis Nicolas",
+      "Jonathan Sondow"
+    ],
+    "locator": "Printed page sixteen, footnote two in the proof of part three of Theorem Five. The definition is on printed page two in Theorem One.",
+    "path": "README.md",
+    "prior_credit": "Caveney, Nicolas and Sondow pose the injectivity question in footnote two. Gronwall’s function is defined in their statement of Gronwall’s theorem.",
+    "revision": "f1d3b8ebd8c9a6bbfad2d87dca54fc520769bd68",
+    "sha256": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4"
+  },
+  "source_digest": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4",
+  "sources": {
+    "README.md": {
+      "sha256": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let gronwall : ℕ → ℝ := fun n =>\n    Finset.sum (Nat.divisors n) (fun d : ℕ => (d : ℝ)) /\n      ((n : ℝ) * Real.log (Real.log (n : ℝ)))\n  ∀ m n : ℕ, 1 < m → 1 < n → gronwall m = gronwall n → m = n\n",
+    "state": "preparing",
+    "target_digest": "f94ad116ce74c3ed2d283e942b9175cefe624f05d38e0ad68bc7aa2a092080e6"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the smallest allowed input, two, the divisors are one and two, so the sum is three. Both endpoint divisors are included.",
+      "clause": "positive-divisor-sum",
+      "conclusion": "The sum is the numerator of the Gronwall function, with each divisor contributing its own value rather than one.",
+      "definitions": "The natural divisor finset enumerates the positive divisors of a positive natural input. Each divisor is embedded in the reals before addition.",
+      "dependencies": "The representation uses the Mathlib natural divisor finset, the finite sum operation and the canonical embedding into the reals.",
+      "hypotheses": "The surrounding domain guards ensure this use of the divisor finset is confined to integers strictly greater than one.",
+      "nonvacuity": "Every input in the domain has the divisor one and is itself a divisor, so the sum has terms on the whole domain.",
+      "quantifiers": "For each admissible input the sum ranges over every one of its positive divisors once, as in the sum in the introduction.",
+      "scope_and_credit": "The sum-of-divisors definition is the opening definition of the introduction on page two of Caveney, Nicolas and Sondow.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two is in the domain and gives a negative iterated logarithm. Starting at three the iterated logarithm is positive. Both signs are included.",
+      "clause": "gronwall-function",
+      "conclusion": "The parenthesized denominator gives exactly the value defined in Gronwall’s theorem as quoted on page two.",
+      "definitions": "The positive divisor sum is divided by the product of the input as a real number and the natural logarithm applied twice to it.",
+      "dependencies": "Mathlib supplies real logarithms and real arithmetic. The guards confine the use of the quotient to its ordinary mathematical domain.",
+      "hypotheses": "For an integer strictly greater than one the inner logarithm is positive. The denominator is nonzero because no such integer is Euler’s number.",
+      "nonvacuity": "The formula supplies a genuine real quotient at every allowed input. The integer inputs lie on either side of Euler’s number without equaling it.",
+      "quantifiers": "The same function definition supplies the value for each of the two inputs, over the full domain in the source.",
+      "scope_and_credit": "Page two of Caveney, Nicolas and Sondow defines the function in its statement of Gronwall’s theorem. The injectivity question is separately credited to those three authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guards include two, exclude zero and one, and allow either input to be smaller than, equal to or larger than the other.",
+      "clause": "input-domain",
+      "conclusion": "The source asks about the entire function domain. The guards match that domain for each side of the concluding implication.",
+      "definitions": "The integers strictly greater than one correspond exactly to the naturals strictly greater than one. Each real logarithm is applied to the real image of its input.",
+      "dependencies": "The restriction is expressed using the usual ordering on the natural numbers. It uses no assumption about the distribution of primes or zeros.",
+      "hypotheses": "The only input restrictions are the two strict bounds above one. The Riemann Hypothesis supplies context for the preceding sentence of the footnote.",
+      "nonvacuity": "Every integer starting at two is admissible. Two and three are distinct examples, so there are pairs to which the injectivity question applies.",
+      "quantifiers": "Both variables are universally quantified. Each receives its own strict lower bound, so the proposition covers all ordered pairs in the paper’s domain.",
+      "scope_and_credit": "The domain comes from Gronwall’s function as defined on page two. The authors use that same function in their independent question on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical inputs are permitted and satisfy the conclusion by reflexivity. Any admissible pair of distinct inputs with equal values would disprove the claim.",
+      "clause": "injectivity-implication",
+      "conclusion": "The asserted conclusion is equality of the inputs given equality of their function values. Proving or disproving this implication for the full domain answers the question.",
+      "definitions": "Injectivity means that equal function values force equality of the two inputs. The two values are formed with the same divisor-sum quotient.",
+      "dependencies": "The implication relies only on the order guards and equality of the defined real function values. The source target adds no hypothesis of a maximum or of a Riemann Hypothesis failure.",
+      "hypotheses": "For the implication to apply the two inputs must exceed one and their real function values must be equal. The question itself is unconditional.",
+      "nonvacuity": "A diagonal pair such as two paired with two meets the equality premise. The proposition requires that every pair meeting that premise be diagonal.",
+      "quantifiers": "For every pair of inputs exceeding one, the implication examines equality of the values of the same function on the two inputs.",
+      "scope_and_credit": "The second sentence of footnote two states the full-domain question for Caveney, Nicolas and Sondow. The preceding maximizer conjecture concerns their smaller conditional setting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0d405022bfa57fef9438385cd196bd08f4cd9fa2e076befaa7ce19cd54c66e0",
+  "repository": "lean4human/L4H-20261211-080423-C84F-GronwallFunctionInjectiveOnIntegersGreaterThanOne",
+  "reviewer_operation": "site-review-H7AzpQI1LV1N0z9yDKEUsBY8j2fcMFKIDQS_f5zmRwA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed page two the paper defines the positive divisor sum and Gronwall’s function for integers greater than one. The second sentence of footnote two on page sixteen asks whether that entire function is injective. The frozen manuscript and target retain the sum, the product in the denominator, both domain restrictions, and the direction from equality of outputs to equality of inputs. The first sentence of the footnote conjectures that the smallest and largest points attaining the maximum coincide under failure of the Riemann Hypothesis. That separate question explains the context for the authors’ broader question.",
+  "source_digest": "446adee53fcc0c9364d0f5d252f3966666e9969eddfe005eb2b0d492ef4554f4",
+  "target_id": "proposition"
+}
